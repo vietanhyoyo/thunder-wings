@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://bp5u3gudba6v" path="res://scripts/speed_lines.gd" id="3_speed_lines"]
 [ext_resource type="Script" uid="uid://bm0rr20ea5i6v" path="res://scripts/square_clouds.gd" id="4_square_clouds"]
-[ext_resource type="Script" path="res://scripts/islands.gd" id="5_islands"]
+[ext_resource type="Script" uid="uid://bnth0u4mxx22j" path="res://scripts/islands.gd" id="5_islands"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -41,8 +41,7 @@ script = ExtResource("1_main")
 environment = SubResource("Environment_main")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=323953193]
-position = Vector3(0, 31.132, 0)
-rotation = Vector3(-1.50, 0.08, 0)
+transform = Transform3D(0.99680173, -0.0797145, 0.0056529413, 0, 0.0707372, 0.997495, -0.07991469, -0.9943047, 0.07051096, 0, 31.132, 0)
 light_color = Color(0.86, 0.96, 1, 1)
 light_energy = 2.15
 shadow_enabled = true
@@ -72,7 +71,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.79, 0)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_sea_haze")
 
-[node name="Islands" type="Node3D" parent="."]
+[node name="Islands" type="Node3D" parent="." unique_id=1810474796]
 script = ExtResource("5_islands")
 
 [node name="SpeedLines" type="Node3D" parent="." unique_id=1503069806]
@@ -82,4 +81,4 @@ script = ExtResource("3_speed_lines")
 script = ExtResource("4_square_clouds")
 
 [node name="Player" parent="." unique_id=1736198912 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.489118, 0)
