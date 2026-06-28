@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/explosion_effect.gd" id="1_explosion"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_core"]
+transparency = 1
+albedo_color = Color(1, 0.45, 0.08, 1)
+emission_enabled = true
+emission = Color(1, 0.32, 0.02, 1)
+emission_energy_multiplier = 3.5
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+transparency = 1
+albedo_color = Color(1, 0.84, 0.20, 0.75)
+emission_enabled = true
+emission = Color(1, 0.68, 0.05, 1)
+emission_energy_multiplier = 2.4
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_core"]
+radius = 0.72
+height = 1.1
+radial_segments = 16
+rings = 8
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 0.42
+outer_radius = 0.78
+rings = 18
+ring_segments = 8
+
+[node name="Explosion" type="Node3D"]
+script = ExtResource("1_explosion")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_core")
+material_override = SubResource("StandardMaterial3D_core")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("TorusMesh_ring")
+material_override = SubResource("StandardMaterial3D_ring")
+
+[node name="Flash" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.55, 0.12, 1)
+light_energy = 3.2
+omni_range = 7.0

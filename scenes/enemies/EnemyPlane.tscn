@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dmm4r62v32dlm"]
+
+[ext_resource type="Script" uid="uid://bpeatcvy7esat" path="res://scripts/enemies/enemy_plane.gd" id="1_enemy_plane"]
+[ext_resource type="PackedScene" uid="uid://ci1t254ww2xhc" path="res://assets/3dmodels/players/phoenix_90_sci-fi_vtol.glb" id="2_phoenix"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enemy"]
+size = Vector3(1.05, 0.7, 0.55)
+
+[node name="EnemyPlane" type="Area3D" unique_id=1548212658]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_enemy_plane")
+
+[node name="Visual" type="Node3D" parent="." unique_id=165426543]
+
+[node name="Model" parent="Visual" unique_id=1641491831 instance=ExtResource("2_phoenix")]
+transform = Transform3D(0, 0, 0.0021, 0, 0.0021, 0, -0.0021, 0, 0, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1900664434]
+transform = Transform3D(3.7508087, 0, 0, 0, 2.5462074, 0, 0, 0, 2.5462074, 0, 0, 0)
+shape = SubResource("BoxShape3D_enemy")

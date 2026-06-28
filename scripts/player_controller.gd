@@ -10,11 +10,15 @@ extends CharacterBody3D
 @export var model_yaw_offset_degrees: float = 180.0
 @export var propeller_node_path: NodePath = ^"Visual/Model/Sketchfab_model/root/GLTF_SceneRootNode/fan_1"
 @export var propeller_spin_speed: float = 42.0
+@export var fire_cooldown: float = 0.14
+@export var muzzle_offset := Vector3(0.0, 0.0, -4.2)
 
 @onready var visual: Node3D = $Visual
 @onready var propeller: Node3D = get_node_or_null(propeller_node_path) as Node3D
 
 var _propeller_pivot: Node3D
+var _fire_timer := 0.0
+var _bullet_manager: Node
 
 var _virtual_actions := {
 	"move_left": false,
@@ -29,16 +33,27 @@ func _ready() -> void:
 		propeller = _find_child_node(self, "fan_1") as Node3D
 	_enable_real_shadows(self)
 	_create_propeller_pivot()
+	_bullet_manager = get_tree().get_first_node_in_group("bullet_manager")
 
 
 func _process(delta: float) -> void:
 	if _propeller_pivot != null:
 		_propeller_pivot.rotate_object_local(Vector3(0.0, 0.0, 1.0), propeller_spin_speed * delta)
 
+	_fire_timer = maxf(_fire_timer - delta, 0.0)
+	if Input.is_key_pressed(KEY_Z):
+		_try_fire()
+
 
 func set_virtual_action(action_name: String, pressed: bool) -> void:
 	if _virtual_actions.has(action_name):
 		_virtual_actions[action_name] = pressed
+
+
+func destroy_by_enemy_bullet(bullet: Area3D) -> void:
+	if bullet != null:
+		bullet.queue_free()
+	queue_free()
 
 
 func _physics_process(delta: float) -> void:
@@ -86,6 +101,20 @@ func _update_visual(input_vector: Vector2, delta: float) -> void:
 	visual.rotation.y = lerp_angle(visual.rotation.y, target_yaw, 12.0 * delta)
 	visual.rotation.z = lerpf(visual.rotation.z, target_roll, 10.0 * delta)
 	visual.rotation.x = lerpf(visual.rotation.x, target_pitch, 10.0 * delta)
+
+
+func _try_fire() -> void:
+	if _fire_timer > 0.0:
+		return
+
+	if _bullet_manager == null:
+		_bullet_manager = get_tree().get_first_node_in_group("bullet_manager")
+
+	if _bullet_manager == null or not _bullet_manager.has_method("spawn_player_basic_bullet"):
+		return
+
+	_bullet_manager.call("spawn_player_basic_bullet", global_position + muzzle_offset, Vector3(0.0, 0.0, -1.0))
+	_fire_timer = fire_cooldown
 
 
 func _create_propeller_pivot() -> void:

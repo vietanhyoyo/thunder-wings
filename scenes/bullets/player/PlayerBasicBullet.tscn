@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/bullets/bullet_base.gd" id="1_bullet_base"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bullet_core"]
+albedo_color = Color(1, 0.88, 0.28, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.12, 1)
+emission_energy_multiplier = 3.6
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bullet_glow"]
+transparency = 1
+albedo_color = Color(1, 0.62, 0.06, 0.28)
+emission_enabled = true
+emission = Color(1, 0.46, 0.02, 1)
+emission_energy_multiplier = 2.4
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_bullet_core"]
+material = SubResource("StandardMaterial3D_bullet_core")
+size = Vector3(0.16, 0.16, 1.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bullet_glow"]
+material = SubResource("StandardMaterial3D_bullet_glow")
+size = Vector3(0.48, 0.48, 1.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bullet"]
+size = Vector3(0.22, 0.22, 1.1)
+
+[node name="PlayerBasicBullet" type="Area3D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_bullet_base")
+team = &"player"
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bullet_glow")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.64, 0.16, 1)
+light_energy = 0.75
+omni_range = 3.2
+
+[node name="Core" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bullet_core")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_bullet")

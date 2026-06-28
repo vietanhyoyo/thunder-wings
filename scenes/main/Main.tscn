@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bp5u3gudba6v" path="res://scripts/speed_lines.gd" id="3_speed_lines"]
 [ext_resource type="Script" uid="uid://bm0rr20ea5i6v" path="res://scripts/square_clouds.gd" id="4_square_clouds"]
 [ext_resource type="Script" uid="uid://bnth0u4mxx22j" path="res://scripts/islands.gd" id="5_islands"]
+[ext_resource type="Script" uid="uid://bswgy3cn1518s" path="res://scripts/bullets/bullet_manager.gd" id="6_bullet_manager"]
+[ext_resource type="Script" uid="uid://dp67h3hcehmil" path="res://scripts/enemies/enemy_manager.gd" id="7_enemy_manager"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -79,6 +81,12 @@ script = ExtResource("3_speed_lines")
 
 [node name="SquareClouds" type="Node3D" parent="." unique_id=1428529928]
 script = ExtResource("4_square_clouds")
+
+[node name="BulletManager" type="Node3D" parent="." unique_id=1495174311]
+script = ExtResource("6_bullet_manager")
+
+[node name="EnemyManager" type="Node3D" parent="." unique_id=1686769012]
+script = ExtResource("7_enemy_manager")
 
 [node name="Player" parent="." unique_id=1736198912 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.489118, 0)
