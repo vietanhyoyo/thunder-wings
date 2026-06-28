@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bbsckr02i1qbg"]
+
+[ext_resource type="Script" uid="uid://b6r3k3yp7mxoo" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://bp5u3gudba6v" path="res://scripts/speed_lines.gd" id="3_speed_lines"]
+[ext_resource type="Script" uid="uid://bm0rr20ea5i6v" path="res://scripts/square_clouds.gd" id="4_square_clouds"]
+[ext_resource type="Script" path="res://scripts/islands.gd" id="5_islands"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.02, 0.12, 0.22, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.62, 0.84, 1, 1)
+ambient_light_energy = 0.72
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sea"]
+albedo_color = Color(0, 0.31, 0.62, 1)
+metallic = 0.02
+roughness = 0.42
+rim_enabled = true
+rim = 0.32
+rim_tint = 0.18
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sea"]
+material = SubResource("StandardMaterial3D_sea")
+size = Vector2(36, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sea_haze"]
+transparency = 1
+albedo_color = Color(0.1, 0.62, 0.95, 0.2)
+roughness = 0.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sea_haze"]
+material = SubResource("StandardMaterial3D_sea_haze")
+size = Vector2(36, 60)
+
+[node name="Main" type="Node3D" unique_id=50075926]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1934710877]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=323953193]
+position = Vector3(0, 31.132, 0)
+rotation = Vector3(-1.50, 0.08, 0)
+light_color = Color(0.86, 0.96, 1, 1)
+light_energy = 2.15
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 0.55
+shadow_opacity = 0.92
+shadow_blur = 0.65
+directional_shadow_max_distance = 80.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1918649400]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 14.445511, 0)
+projection = 1
+current = true
+size = 28.0
+
+[node name="Sea" type="MeshInstance3D" parent="." unique_id=1252796219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, 0)
+mesh = SubResource("PlaneMesh_sea")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=1373876242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+intensity = 0.28
+size = Vector3(38, 12, 62)
+
+[node name="SeaHaze" type="MeshInstance3D" parent="." unique_id=1186816820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.79, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_sea_haze")
+
+[node name="Islands" type="Node3D" parent="."]
+script = ExtResource("5_islands")
+
+[node name="SpeedLines" type="Node3D" parent="." unique_id=1503069806]
+script = ExtResource("3_speed_lines")
+
+[node name="SquareClouds" type="Node3D" parent="." unique_id=1428529928]
+script = ExtResource("4_square_clouds")
+
+[node name="Player" parent="." unique_id=1736198912 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0)
