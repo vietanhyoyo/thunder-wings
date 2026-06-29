@@ -1,6 +1,8 @@
 class_name PlayerController
 extends CharacterBody3D
 
+signal destroyed(destroy_position: Vector3)
+
 @export var speed: float = 18.0
 @export var acceleration: float = 42.0
 @export var x_limit: float = 7.2
@@ -19,6 +21,8 @@ extends CharacterBody3D
 var _propeller_pivot: Node3D
 var _fire_timer := 0.0
 var _bullet_manager: Node
+var _explosion_manager: Node
+var _is_destroyed := false
 
 var _virtual_actions := {
 	"move_left": false,
@@ -34,6 +38,7 @@ func _ready() -> void:
 	_enable_real_shadows(self)
 	_create_propeller_pivot()
 	_bullet_manager = get_tree().get_first_node_in_group("bullet_manager")
+	_explosion_manager = get_tree().get_first_node_in_group("explosion_manager")
 
 
 func _process(delta: float) -> void:
@@ -51,8 +56,14 @@ func set_virtual_action(action_name: String, pressed: bool) -> void:
 
 
 func destroy_by_enemy_bullet(bullet: Area3D) -> void:
+	if _is_destroyed:
+		return
+
+	_is_destroyed = true
 	if bullet != null:
 		bullet.queue_free()
+	_explode()
+	destroyed.emit(global_position)
 	queue_free()
 
 
@@ -115,6 +126,16 @@ func _try_fire() -> void:
 
 	_bullet_manager.call("spawn_player_basic_bullet", global_position + muzzle_offset, Vector3(0.0, 0.0, -1.0))
 	_fire_timer = fire_cooldown
+
+
+func _explode() -> void:
+	if _explosion_manager == null:
+		_explosion_manager = get_tree().get_first_node_in_group("explosion_manager")
+
+	if _explosion_manager == null or not _explosion_manager.has_method("spawn_explosion"):
+		return
+
+	_explosion_manager.call("spawn_explosion", global_position)
 
 
 func _create_propeller_pivot() -> void:

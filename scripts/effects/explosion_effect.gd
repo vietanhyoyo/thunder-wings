@@ -5,20 +5,17 @@ extends Node3D
 @export var start_scale: float = 0.25
 @export var end_scale: float = 2.8
 
-@onready var core: MeshInstance3D = $Core
-@onready var ring: MeshInstance3D = $Ring
-@onready var flash: OmniLight3D = $Flash
+@onready var sprite: Sprite3D = get_node_or_null("Sprite") as Sprite3D
 
 var _elapsed := 0.0
-var _core_material: StandardMaterial3D
-var _ring_material: StandardMaterial3D
+var _sprite_modulate := Color.WHITE
 
 
 func _ready() -> void:
-	_core_material = core.material_override.duplicate() as StandardMaterial3D
-	_ring_material = ring.material_override.duplicate() as StandardMaterial3D
-	core.material_override = _core_material
-	ring.material_override = _ring_material
+	if sprite != null:
+		_sprite_modulate = sprite.modulate
+		sprite.rotation_degrees.z = randf_range(-16.0, 16.0)
+
 	scale = Vector3.ONE * start_scale
 
 
@@ -28,15 +25,16 @@ func _process(delta: float) -> void:
 	var fade := 1.0 - progress
 
 	scale = Vector3.ONE * lerpf(start_scale, end_scale, progress)
-	_set_alpha(_core_material, fade)
-	_set_alpha(_ring_material, fade * 0.8)
-	flash.light_energy = 3.2 * fade
+	_set_sprite_alpha(fade)
 
 	if progress >= 1.0:
 		queue_free()
 
 
-func _set_alpha(material: StandardMaterial3D, alpha: float) -> void:
-	var color := material.albedo_color
-	color.a = alpha
-	material.albedo_color = color
+func _set_sprite_alpha(alpha: float) -> void:
+	if sprite == null:
+		return
+
+	var color := _sprite_modulate
+	color.a *= alpha
+	sprite.modulate = color
